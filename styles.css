@@ -76,7 +76,7 @@ a {
 .page {
     max-width: 680px;
     margin: 0 auto;
-    padding: 104px 20px 56px;
+    padding: 88px 20px 56px;
     display: flex;
     flex-direction: column;
     gap: 48px;
@@ -93,13 +93,13 @@ a {
 
 .avatar {
     display: block;
-    width: 120px;
-    height: 120px;
+    width: 136px;
+    height: 136px;
     border-radius: 50%;
     object-fit: cover;
     border: 4px solid var(--surface);
     box-shadow: 0 0 0 1px var(--hairline), 0 12px 32px rgba(0, 0, 0, 0.10);
-    margin-bottom: 28px;
+    margin-bottom: 22px;
 }
 
 .tag {
@@ -113,7 +113,7 @@ a {
     border: 1px solid rgba(63, 107, 37, 0.12);
     padding: 4px 12px;
     border-radius: 999px;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
 }
 
 h1 {
@@ -126,17 +126,17 @@ h1 {
 }
 
 .lead {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 500;
     letter-spacing: -0.02em;
     line-height: 1.3;
-    margin-top: 18px;
+    margin-top: 14px;
     max-width: 30ch;
     text-wrap: balance;
 }
 
 .sub {
-    margin-top: 12px;
+    margin-top: 8px;
     max-width: 42ch;
     color: var(--muted);
     text-wrap: balance;
@@ -147,7 +147,7 @@ h1 {
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    margin-top: 32px;
+    margin-top: 26px;
 }
 
 .btn {
@@ -406,8 +406,8 @@ h1 {
     }
 
     .avatar {
-        width: 104px;
-        height: 104px;
+        width: 112px;
+        height: 112px;
     }
 
     h1 {
