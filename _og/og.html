@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <!--
-  Plantilla de las imágenes para compartir (1200×630). Jekyll no publica carpetas que empiezan con "_".
-  Para regenerarlas, con el sitio servido en localhost:8765:
+  Plantilla de la imagen para compartir (1200×630). Jekyll no publica carpetas que empiezan con "_".
+  Para regenerarla, con el sitio servido en localhost:8765:
     CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-    "$CHROME" --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 --screenshot=images/og-es.png "http://localhost:8765/_og/og.html?lang=es"
-    "$CHROME" --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 --screenshot=images/og-en.png "http://localhost:8765/_og/og.html?lang=en"
+    "$CHROME" --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 --screenshot=images/og.png "http://localhost:8765/_og/og.html"
 -->
 <html>
 <head>
@@ -23,7 +22,8 @@
     }
     .avatar { width: 280px; height: 280px; margin: 0; flex: none; border-width: 8px; }
     h1 { font-size: 104px; }
-    .lead { font-size: 40px; max-width: 18ch; margin-top: 24px; text-wrap: balance; }
+    .lead { font-size: 40px; max-width: 20ch; margin-top: 24px; text-wrap: balance; }
+    .sub { font-size: 26px; max-width: 30ch; margin-top: 16px; text-wrap: balance; }
     .url { margin-top: 36px; font-size: 24px; font-weight: 500; color: var(--mint-deep); }
 </style>
 </head>
@@ -31,14 +31,9 @@
     <img class="avatar" src="../images/mario.jpg" alt="">
     <div>
         <h1>Mario Rojas</h1>
-        <p class="lead" id="lead"></p>
+        <p class="lead">Independent SAP Commerce Cloud (Hybris) developer.</p>
+        <p class="sub">Every part of your SAP Commerce platform, from architecture to go-live.</p>
         <p class="url">mariorojas.github.io</p>
     </div>
-    <script>
-        var en = new URLSearchParams(location.search).get('lang') === 'en';
-        document.getElementById('lead').textContent = en
-            ? 'Independent SAP Commerce Cloud (Hybris) developer.'
-            : 'Desarrollador independiente de SAP Commerce Cloud (Hybris).';
-    </script>
 </body>
 </html>
