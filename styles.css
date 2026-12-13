@@ -2,7 +2,7 @@
 @font-face {
     font-family: "Source Serif 4";
     src: url("fonts/source-serif-4-variable.woff2") format("woff2");
-    font-weight: 200 900;
+    font-weight: 600;
     font-style: normal;
     font-display: swap;
 }
@@ -127,6 +127,7 @@ a {
 
 /* Hero */
 .hero {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -147,7 +148,6 @@ a {
 .tag {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
     font-size: 13px;
     font-weight: 500;
     letter-spacing: 0;
@@ -157,13 +157,6 @@ a {
     padding: 4px 12px;
     border-radius: 999px;
     margin-bottom: 18px;
-}
-
-.dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--mint-deep);
 }
 
 h1 {
@@ -230,6 +223,21 @@ h1 {
     outline-offset: 3px;
 }
 
+/* Revealed below the buttons without pushing the page down */
+.email-note {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.email-note:empty {
+    display: none;
+}
+
 /* Facts */
 .facts {
     display: grid;
@@ -252,10 +260,12 @@ h1 {
 }
 
 .fact strong {
-    font-size: 34px;
+    font-family: var(--font-display);
+    font-size: 36px;
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
+    font-optical-sizing: auto;
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.02em;
     line-height: 1.1;
     color: var(--mint-deep);
 }
@@ -375,12 +385,17 @@ h1 {
         font-size: 20px;
     }
 
+    .email-note {
+        margin-top: 8px;
+        font-size: 13px;
+    }
+
     .fact {
         padding: 20px 6px;
     }
 
     .fact strong {
-        font-size: 28px;
+        font-size: 30px;
     }
 
     .fact > span {

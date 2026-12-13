@@ -17,16 +17,43 @@
     <meta property="og:locale:alternate" content="es_MX">
     <meta property="og:title" content="Mario Rojas">
     <meta property="og:description" content="I build software that big brands use to sell more online.">
-    <meta property="og:image" content="https://mariorojas.github.io/images/mario.jpg">
+    <meta property="og:image" content="https://mariorojas.github.io/images/og-en.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mario Rojas: I build software that big brands use to sell more online.">
     <meta property="og:url" content="https://mariorojas.github.io/en/">
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" href="../images/mario.jpg" type="image/jpeg">
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../images/mario.jpg">
 
     <link rel="preload" href="../fonts/source-serif-4-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mario Rojas",
+        "url": "https://mariorojas.github.io/en/",
+        "image": "https://mariorojas.github.io/images/mario.jpg",
+        "jobTitle": "Independent software developer",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Morelia",
+            "addressCountry": "MX"
+        },
+        "knowsLanguage": [
+            "es",
+            "en"
+        ],
+        "sameAs": [
+            "https://www.linkedin.com/in/mariorojasmx",
+            "https://github.com/mariorojas"
+        ]
+    }
+    </script>
 </head>
 <body>
     <nav class="lang" aria-label="Language">
@@ -37,7 +64,7 @@
     <main class="page">
         <header class="hero">
             <img class="avatar" src="../images/mario.jpg" width="120" height="120" alt="Portrait of Mario Rojas at the beach">
-            <p class="tag"><span class="dot" aria-hidden="true"></span>Morelia, Mexico</p>
+            <p class="tag">Morelia, Mexico</p>
             <h1>Mario Rojas</h1>
             <p class="lead">I build software that big brands use to sell more online.</p>
             <nav class="actions" aria-label="Contact">
@@ -45,6 +72,7 @@
                 <a class="btn" href="https://github.com/mariorojas" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a class="btn" id="email" href="#" data-u="sajoroiram" data-d="moc.kooltuo">Email</a>
             </nav>
+            <p class="email-note" id="email-note" aria-live="polite" data-copied="Copied to clipboard:"></p>
         </header>
 
         <section class="facts" aria-label="At a glance">
@@ -97,13 +125,21 @@
     <script>
         // The address is stored reversed and split, and only assembled when a person clicks,
         // so bots that scrape the HTML for email addresses find nothing.
+        // It is shown below the buttons (the button label stays the same, so nothing shifts)
+        // and copied, in case no mail app is set up.
         (function () {
             var link = document.getElementById('email');
+            var note = document.getElementById('email-note');
             var flip = function (s) { return s.split('').reverse().join(''); };
             link.addEventListener('click', function (e) {
                 e.preventDefault();
                 var address = flip(link.dataset.u) + String.fromCharCode(64) + flip(link.dataset.d);
-                link.textContent = address;
+                note.textContent = address;
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(address).then(function () {
+                        note.textContent = note.dataset.copied + ' ' + address;
+                    }, function () {});
+                }
                 window.location.href = 'mai' + 'lto:' + address;
             });
         })();

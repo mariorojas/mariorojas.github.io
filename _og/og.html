@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!--
+  Plantilla de las imágenes para compartir (1200×630). Jekyll no publica carpetas que empiezan con "_".
+  Para regenerarlas, con el sitio servido en localhost:8765:
+    CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    "$CHROME" --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 --screenshot=images/og-es.png "http://localhost:8765/_og/og.html?lang=es"
+    "$CHROME" --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 --screenshot=images/og-en.png "http://localhost:8765/_og/og.html?lang=en"
+-->
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body {
+        display: flex;
+        align-items: center;
+        gap: 64px;
+        padding: 0 96px;
+        background:
+            radial-gradient(900px 520px at 0% 0%, var(--mint-wash), transparent 70%),
+            var(--bg);
+    }
+    .avatar { width: 280px; height: 280px; margin: 0; flex: none; border-width: 8px; }
+    h1 { font-size: 104px; }
+    .lead { font-size: 40px; max-width: 18ch; margin-top: 24px; text-wrap: balance; }
+    .url { margin-top: 36px; font-size: 24px; font-weight: 500; color: var(--mint-deep); }
+</style>
+</head>
+<body>
+    <img class="avatar" src="../images/mario.jpg" alt="">
+    <div>
+        <h1>Mario Rojas</h1>
+        <p class="lead" id="lead"></p>
+        <p class="url">mariorojas.github.io</p>
+    </div>
+    <script>
+        var en = new URLSearchParams(location.search).get('lang') === 'en';
+        document.getElementById('lead').textContent = en
+            ? 'I build software that big brands use to sell more online.'
+            : 'Desarrollo software para que grandes marcas vendan más por internet.';
+    </script>
+</body>
+</html>
