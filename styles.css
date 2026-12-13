@@ -299,8 +299,10 @@ h1 {
 /* Services: icon + title + one line */
 .list.services li {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center;
     gap: 14px;
+    padding-top: 14px;
+    padding-bottom: 14px;
 }
 
 .services .ico {
@@ -315,12 +317,6 @@ h1 {
     stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
-}
-
-.services .body {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
 }
 
 .list.services li + li::before {
