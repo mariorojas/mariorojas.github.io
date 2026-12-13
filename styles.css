@@ -2,7 +2,7 @@
 @font-face {
     font-family: "Source Serif 4";
     src: url("fonts/source-serif-4-variable.woff2") format("woff2");
-    font-weight: 200 900;
+    font-weight: 600;
     font-style: normal;
     font-display: swap;
 }
@@ -127,6 +127,7 @@ a {
 
 /* Hero */
 .hero {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -147,7 +148,6 @@ a {
 .tag {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
     font-size: 13px;
     font-weight: 500;
     letter-spacing: 0;
@@ -157,13 +157,6 @@ a {
     padding: 4px 12px;
     border-radius: 999px;
     margin-bottom: 18px;
-}
-
-.dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--mint-deep);
 }
 
 h1 {
@@ -182,6 +175,13 @@ h1 {
     line-height: 1.3;
     margin-top: 18px;
     max-width: 30ch;
+    text-wrap: balance;
+}
+
+.sub {
+    margin-top: 12px;
+    max-width: 42ch;
+    color: var(--muted);
     text-wrap: balance;
 }
 
@@ -230,13 +230,32 @@ h1 {
     outline-offset: 3px;
 }
 
-/* Facts */
-.facts {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+/* Revealed below the buttons without pushing the page down */
+.email-note {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.email-note:empty {
+    display: none;
+}
+
+/* Summary: facts + expertise in one card */
+.summary {
     background: var(--surface);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
 }
 
 .fact {
@@ -244,7 +263,7 @@ h1 {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 24px 12px;
+    padding: 28px 12px 24px;
 }
 
 .fact + .fact {
@@ -252,11 +271,13 @@ h1 {
 }
 
 .fact strong {
-    font-size: 34px;
+    font-family: var(--font-display);
+    font-size: 44px;
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+    font-optical-sizing: auto;
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
     color: var(--mint-deep);
 }
 
@@ -264,7 +285,42 @@ h1 {
     font-size: 14px;
     color: var(--muted);
     line-height: 1.4;
-    margin-top: 4px;
+    margin-top: 8px;
+}
+
+.skills {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px;
+    background: linear-gradient(var(--mint-wash), rgba(237, 245, 230, 0.4));
+    border-top: 1px solid rgba(63, 107, 37, 0.10);
+}
+
+.skills li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    padding: 7px 14px 7px 11px;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px rgba(63, 107, 37, 0.12), 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.skills svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: var(--mint-deep);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 /* Grouped lists */
@@ -313,6 +369,20 @@ h1 {
 
 .name {
     font-weight: 600;
+}
+
+.head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 16px;
+}
+
+.meta {
+    font-size: 14px;
+    color: var(--mint-deep);
+    font-weight: 500;
 }
 
 .desc,
@@ -375,13 +445,32 @@ h1 {
         font-size: 20px;
     }
 
+    .email-note {
+        margin-top: 8px;
+        font-size: 13px;
+    }
+
     .fact {
-        padding: 20px 6px;
+        padding: 22px 6px 20px;
     }
 
     .fact strong {
-        font-size: 28px;
+        font-size: 34px;
     }
+
+    /* Two even columns */
+    .skills {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 14px;
+    }
+
+    .skills li {
+        font-size: 13px;
+        padding: 9px 10px;
+        border-radius: 12px;
+    }
+
 
     .fact > span {
         font-size: 13px;
