@@ -386,8 +386,7 @@ h1 {
 }
 
 .desc,
-.year,
-.level {
+.year {
     color: var(--muted);
 }
 
