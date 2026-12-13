@@ -296,33 +296,6 @@ h1 {
     box-shadow: 0 0 0 1px rgba(63, 107, 37, 0.12);
 }
 
-/* Services: icon + title + one line */
-.list.services li {
-    flex-direction: row;
-    align-items: center;
-    gap: 14px;
-    padding-top: 14px;
-    padding-bottom: 14px;
-}
-
-.services .ico {
-    width: 36px;
-    height: 36px;
-    flex: none;
-    padding: 8px;
-    border-radius: 10px;
-    background: var(--mint-wash);
-    fill: none;
-    stroke: var(--mint-deep);
-    stroke-width: 1.75;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.list.services li + li::before {
-    left: 70px;
-}
-
 .previously {
     padding: 12px 20px 0;
     font-size: 14px;
